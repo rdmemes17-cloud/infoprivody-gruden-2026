@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Інфоприводи грудня 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: календар-стрічка — ліворуч дата, праворуч картка з ідеями; зверху фільтри й лічильник «взяли в роботу» */
+:root{
+  --bg:#F3F6F9; --panel:#FFFFFF; --ink:#13202E; --muted:#5A6878; --line:#D9E1EA;
+  --accent:#1F5FD1; --accent-soft:#E3ECFB; --warm:#C7511F; --warm-soft:#FBE9E0; --ok:#1E7A4A; --ok-soft:#E2F3E9;
+  --f-display:"Unbounded","Manrope",system-ui,sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1620; --panel:#16212D; --ink:#E6EDF5; --muted:#93A3B5; --line:#26384A;
+  --accent:#7EA8F5; --accent-soft:#1B2C47; --warm:#F08A5D; --warm-soft:#3A2419; --ok:#6CCB97; --ok-soft:#173126; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1620; --panel:#16212D; --ink:#E6EDF5; --muted:#93A3B5; --line:#26384A;
+  --accent:#7EA8F5; --accent-soft:#1B2C47; --warm:#F08A5D; --warm-soft:#3A2419; --ok:#6CCB97; --ok-soft:#173126; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--f-display);text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 12px}
+h2{font-size:clamp(20px,3vw,26px);margin:48px 0 16px}
+.lead{color:var(--muted);max-width:65ch;margin:0 0 8px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:24px 0}
+.howto div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.howto b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.chip{font:500 14px var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.spacer{flex:1}
+.progress{font-family:var(--f-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.btn{font:700 14px var(--f-body);background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+:root[data-theme="dark"] .btn{color:#0E1620}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#0E1620}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.list{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.item{display:grid;grid-template-columns:96px 1fr;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.item.done{opacity:.6}
+.date{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.date small{display:block;font-family:var(--f-mono);font-weight:500;font-size:12px;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+.body{min-width:0}
+.top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.title{font-weight:700;font-size:18px;margin:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
+.tag{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.tag.approx{background:var(--warm-soft);color:var(--warm)}
+.tag.care{background:var(--warm-soft);color:var(--warm)}
+.note{color:var(--muted);font-size:15px;margin:0 0 8px;max-width:70ch}
+.ideas{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.ideas li{max-width:70ch}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.check:has(input:checked){background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.check input{width:18px;height:18px;accent-color:var(--ok);margin:0}
+.empty{color:var(--muted);padding:24px;text-align:center}
+.sources{font-size:14px;color:var(--muted);columns:2 280px;column-gap:24px;padding-left:18px}
+.sources li{break-inside:avoid;margin-bottom:4px}
+.sources a{color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:700;font-size:14px}
+textarea{width:100%;min-height:160px;font:13px var(--f-mono);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px}
+@media (max-width:560px){.item{grid-template-columns:1fr;gap:8px}.date{font-size:22px;display:flex;gap:10px;align-items:baseline}.date small{margin:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <div class="eyebrow">Для команди TikTok-агенції · оновлено 30 листопада 2026</div>
+  <h1>Інфоприводи грудня 2026</h1>
+  <p class="lead">Свята, події в Україні, спорт, прем'єри, підсумки року й тренди, під які можна знімати TikTok у грудні. До кожного інфоприводу є готові ідеї роликів.</p>
+  <div class="howto">
+    <div><b>Фільтр</b>Натисни категорію вгорі, щоб лишити лише її.</div>
+    <div><b>Відмітка</b>«Беремо» = ідею взяли в роботу. Галочки бачиш лише ти, на твоєму пристрої.</div>
+    <div><b>Помаранчеве</b>«Орієнтовно» = дату ще не підтвердили. Перевір за тиждень до публікації.</div>
+  </div>
+
+  <div class="bar" role="toolbar" aria-label="Фільтри">
+    <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <span class="spacer"></span>
+    <span class="progress" id="progress"></span>
+    <button class="btn ghost" id="copy" type="button">Скопіювати текстом</button>
+  </div>
+  <textarea id="fallback" hidden readonly aria-label="Текст для копіювання"></textarea>
+
+  <h2>По датах</h2>
+  <div class="list" id="dated"></div>
+
+  <h2>Увесь місяць: теми й тренди</h2>
+  <p class="lead">Те, що не прив'язане до одного дня. Під це можна знімати будь-коли в грудні.</p>
+  <div class="list" id="rolling"></div>
+
+  <h2>Правила для команди</h2>
+  <div class="list">
+    <div class="item"><div class="date">!</div><div class="body">
+      <ul class="ideas">
+        <li>Воєнні дати (День ЗСУ, Сухопутних військ, ЧАЕС) знімаємо з повагою: подяка, збори, історії людей. Не жартуємо й не продаємо «в лоб».</li>
+        <li>Новини фронту й обстрілів не використовуємо як тренд для реклами.</li>
+        <li>25 грудня цього року робочий день (воєнний стан). Не пишемо «вітаємо з вихідним».</li>
+        <li>Музику для брендів беремо лише з комерційної бібліотеки TikTok, а не з чужих треків.</li>
+        <li>Тренди живуть 3–7 днів. Якщо формат «вистрілив», знімаємо одразу, а не за тиждень.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <h2>Джерела</h2>
+  <ul class="sources">
+    <li><a href="https://fakty.com.ua/ua/styl-zhyttia/svyata/20261110-svyata-u-grudni-2026-shho-vidznachatymut-ukrayintsi-naprykintsi-roku/" target="_blank" rel="noopener">Факти ICTV: свята у грудні 2026</a></li>
+    <li><a href="https://vikna.tv/styl-zhyttya/svyata/tserkovnyj-kalendar-na-gruden-2026-svyata-za-novym-kalendarem/amp/" target="_blank" rel="noopener">Вікна: церковний календар на грудень 2026</a></li>
+    <li><a href="https://www.uefa.com/uefachampionsleague/news/02a6-20d57cfcd03e-407c22a7f465-1000--2026-27-champions-league-teams-dates-draws-format-final/" target="_blank" rel="noopener">UEFA: дати Ліги чемпіонів 2026/27</a></li>
+    <li><a href="https://gamingbolt.com/the-game-awards-2026-confirmed-for-december-10th" target="_blank" rel="noopener">GamingBolt: The Game Awards, 10 грудня</a></li>
+    <li><a href="https://www.boxofficemojo.com/calendar/2026-12-18/" target="_blank" rel="noopener">Box Office Mojo: прем'єри 18 грудня</a></li>
+    <li><a href="https://earlygame.com/guides/entertainment/best-movies-coming-out-in-december-2026" target="_blank" rel="noopener">EarlyGame: фільми грудня 2026</a></li>
+    <li><a href="https://tvline.com/2321598/netflix-december-2026-movies-tv-shows-list/" target="_blank" rel="noopener">TVLine: Netflix у грудні 2026</a></li>
+    <li><a href="https://www.whats-on-netflix.com/coming-soon/whats-coming-to-netflix-in-december-2026/" target="_blank" rel="noopener">What's on Netflix: грудень 2026</a></li>
+    <li><a href="https://www.officialcharts.com/chart-news/spotify-wrapped-2026-release-date/" target="_blank" rel="noopener">Official Charts: коли Spotify Wrapped 2026</a></li>
+    <li><a href="https://sport.nv.ua/ukr/boxing/nastupniy-biy-oleksandra-usika-hto-supernik-koli-vidbudetsya-data-vaylder-f-yuri-verhoven-50635288.html" target="_blank" rel="noopener">НВ Спорт: наступний бій Усика</a></li>
+    <li><a href="https://www.obozrevatel.com/ukr/sport-oboz/usik-ne-povernetsya-stalo-vidomo-rishennya-ukrainskogo-supertyazha-schodo-provedennya-sche-odnogo-boyu-v-2026-rotsi/amp.htm" target="_blank" rel="noopener">Обозреватель: Усик у 2026 не битиметься?</a></li>
+    <li><a href="https://life.pravda.com.ua/culture/ukrajina-gotuvatimetsya-do-yevrobachennya-2027-u-bolgariji-317662/" target="_blank" rel="noopener">УП Життя: Нацвідбір на Євробачення-2027</a></li>
+    <li><a href="https://novyny.live/eurovision/natsvidbir-na-ievrobachennia-2027-longlist-rozshirili-do-18-uchasnikiv-354311.html" target="_blank" rel="noopener">Novyny.live: лонглист Нацвідбору — 18 учасників</a></li>
+    <li><a href="https://www.socialmediatoday.com/news/tiktok-highlights-2026-holiday-trends/875560/" target="_blank" rel="noopener">Social Media Today: святкові тренди TikTok 2026</a></li>
+    <li><a href="https://newengen.com/insights/christmas-tiktok-instagram-trends/" target="_blank" rel="noopener">NewEngen: різдвяні тренди TikTok та Instagram</a></li>
+    <li><a href="https://virlo.ai/trends/2026-11" target="_blank" rel="noopener">Virlo: тренди TikTok, листопад 2026</a></li>
+    <li><a href="https://viralremix.org/tiktok-trends/2026-11-19" target="_blank" rel="noopener">ViralRemix: мем-тренди TikTok, 19 листопада</a></li>
+    <li><a href="https://expert.com.ua/214900-polyuvannya-na-uvahu-2026-trendy-threads-tiktok-ta-shi-v-smm.html" target="_blank" rel="noopener">Expert: тренди Threads і TikTok 2026 (флешмоб Київстару)</a></li>
+    <li><a href="https://zn.ua/ukr/WORLD/pidtrimka-z-usoho-svitu-u-threads-nabiraje-populjarnosti-fleshmob-sohodni-ja-ukrajinets.html" target="_blank" rel="noopener">ZN.ua: флешмоб «Сьогодні я українець» у Threads</a></li>
+    <li><a href="https://maximum.fm/yaki-ukrayinski-slova-raptovo-stali-virusnimi-u-tiktok-vid-pripindi-do-shuruj_n229318" target="_blank" rel="noopener">Maximum FM: українські слова, що стали вірусними</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/2026_is_the_new_2016" target="_blank" rel="noopener">Вікіпедія: тренд «2026 is the new 2016»</a></li>
+  </ul>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const CATS = {
+  ua:{n:"Україна"}, hol:{n:"Свята"}, sport:{n:"Спорт"}, film:{n:"Кіно й серіали"},
+  pop:{n:"Онлайн і поп-культура"}, world:{n:"Світові дні"}, year:{n:"Підсумки року"}, trend:{n:"Тренди й формати"}
+};
+const DATED = [
+ {id:"d1",d:"1",w:"вт",t:"35 років Всеукраїнському референдуму про незалежність",c:["ua"],
+  n:"1 грудня 1991 року 90% українців проголосували за незалежність. Цього року кругла дата.",
+  i:["«1991 vs 2026»: ціни, телефони, гроші, мода. Швидка нарізка порівнянь.","Вуличне опитування: «Що сталося 1 грудня 1991-го?»","Для бренду: «Як змінилась наша сфера за 35 років» за 30 секунд."]},
+ {id:"d1b",d:"1",w:"вт",t:"Всесвітній день боротьби зі СНІДом",c:["world"],care:1,
+  n:"Тема для медичних, аптечних і соціальних акаунтів. Іншим брендам краще не чіпати.",
+  i:["Лікар розвінчує 3 міфи про ВІЛ.","Де в місті безкоштовно й анонімно здати тест."]},
+ {id:"d2",d:"2",w:"ср",t:"Spotify Wrapped 2026",c:["year","pop"],approx:1,
+  n:"Spotify ще не оголосив дату. Минулі роки виходили в першу середу грудня, тож найімовірніше 2 грудня.",
+  i:["Реакція на свій Wrapped: «Мій топ-трек мене видав».","Бренд робить свій «Wrapped»: цифри року для клієнтів у стилі слайдів Spotify.","«Вгадай, хто з команди слухав це 400 годин»."]},
+ {id:"d3",d:"3",w:"чт",t:"Міжнародний день людей з інвалідністю",c:["world"],care:1,
+  n:"Добра нагода показати інклюзивність без пафосу.",
+  i:["Один день з життя працівника чи клієнта з інвалідністю.","Чи доступний наш заклад/сервіс: чесна перевірка на камеру."]},
+ {id:"d3b",d:"3",w:"чт",t:"Нова екранізація «Гордість і упередження» на Netflix",c:["film"],approx:1,
+  n:"Дата з анонсів, Netflix може змінити.",
+  i:["«Якби містер Дарсі жив у Києві 2026»: скетч.","Порівняння: як знято 2005 vs 2026."]},
+ {id:"d4",d:"4",w:"пт",t:"День ракетних військ і артилерії · Свята Варвари · старт Хануки",c:["ua","hol"],
+  n:"Ханука триває з вечора 4 до 12 грудня. Свята Варвари за новим календарем.",
+  i:["Подяка артилеристам: збір чи історія підрозділу, з яким дружить бренд.","Ханука: 8 вечорів — 8 порад/знижок/фактів."]},
+ {id:"d5",d:"5",w:"сб",t:"Міжнародний день волонтера · День працівників статистики",c:["world","ua"],
+  n:"Два різні приводи: волонтери і «цифри року».",
+  i:["Показати волонтерів, з якими працює бренд, і що зібрали за рік.","«Наш рік у цифрах»: 5 цифр великим текстом на екрані."]},
+ {id:"d6",d:"6",w:"нд",t:"День Збройних сил України (35 років) + День святого Миколая",c:["ua","hol"],
+  n:"Найбільший інфопривід першої половини місяця. Свято дитинства і подяка військовим в один день.",
+  i:["«Що Миколай клав під подушку у 2000-х vs зараз».","Збір подарунків для бригади: показати, як пакуємо й відправляємо.","Діти пишуть листи Миколаю і військовим: зворушливий ролик.","Для бренду: «Миколай від нас» — розіграш серед підписників."]},
+ {id:"d7",d:"7",w:"пн",t:"День місцевого самоврядування",c:["ua"],
+  n:"Невеликий привід. Підійде локальним бізнесам і містам.",
+  i:["«Що наше місто зробило за рік»: 3 зміни на районі."]},
+ {id:"d8",d:"8–9",w:"вт–ср",t:"Ліга чемпіонів: 6-й тур",c:["sport"],
+  n:"«Шахтар» грає в основному етапі ЛЧ 2026/27. Суперника в 6-му турі перевірте на uefa.com.",
+  i:["Реакція офісу на гол у прямому ефірі.","«Футбольне бінго» вболівальника на матч.","Для барів/доставки: «замов на матч» з таймером до старту."]},
+ {id:"d9",d:"9",w:"ср",t:"Міжнародний день боротьби з корупцією",c:["world","ua"],
+  n:"Тема для юристів, медіа, громадських організацій.",
+  i:["«3 ситуації, де ти не знав, що це корупція»."]},
+ {id:"d10",d:"10",w:"чт",t:"The Game Awards 2026 · Нобелівська церемонія · День прав людини",c:["pop","world"],
+  n:"Шоу в Лос-Анджелесі, в Україні це ніч на 11 грудня. Гравці обговорюватимуть «Гру року» вранці 11-го.",
+  i:["Прогноз: хто візьме «Гру року» (до шоу) і реакція (після).","«Наш офіс у вигляді відеоігор»: тренд з ігровим інтерфейсом.","Нобелівська премія: «пояснюю за 30 секунд, за що дали»."]},
+ {id:"d12",d:"12",w:"сб",t:"День Сухопутних військ ЗСУ",c:["ua"],care:1,
+  n:"Нагода ще раз подякувати піхоті й підтримати збір.",
+  i:["Історія одного піхотинця від першої особи (з дозволу).","Що найпотрібніше піхоті взимку: список для збору."]},
+ {id:"d13",d:"13",w:"нд",t:"День благодійництва",c:["ua"],
+  n:"Привід для колаборацій брендів і фондів.",
+  i:["«1 замовлення = 1 гривня у фонд»: показати підсумок наживо.","Челендж: команда за день збирає на конкретну річ."]},
+ {id:"d14",d:"14",w:"пн",t:"День вшанування ліквідаторів аварії на ЧАЕС",c:["ua"],care:1,
+  n:"Тиха історична дата, лише делікатний формат.",
+  i:["Історія ліквідатора — родича когось із команди."]},
+ {id:"d18",d:"18",w:"пт",t:"«Месники: Судний день» і «Дюна: Частина третя»",c:["film","pop"],approx:1,
+  n:"Обидва фільми стоять на 18 грудня у світовому прокаті. В Україні прем'єра може бути раніше, 17-го.",
+  i:["«Marvel чи Дюна?» — опитування біля кінотеатру.","«Наш офіс як Месники»: хто з команди який герой.","Огляд без спойлерів за 30 секунд після першого сеансу."]},
+ {id:"d21",d:"21",w:"пн",t:"Зимове сонцестояння: найкоротший день року",c:["world","trend"],
+  n:"Після цього день росте. Хороший «світлий» привід у темному місяці.",
+  i:["«Найдовша ніч року: що встигнути» — список-ролик.","Таймлапс: як рано темніє у твоєму місті."]},
+ {id:"d22",d:"22",w:"вт",t:"День енергетика · День дипломатичної служби",c:["ua"],
+  n:"Енергетики взимку — героїня тема. Без жартів про відключення.",
+  i:["Подяка енергетикам: «хто тримає світло в нашому місті».","Для брендів техніки: зарядні станції й павербанки — як вибрати без реклами «в лоб»."]},
+ {id:"d23",d:"23",w:"ср",t:"«Angry Birds 3» у кіно",c:["film"],approx:1,
+  n:"Сімейна прем'єра перед святами, дата орієнтовна.",
+  i:["Тренд «злі пташки» для дитячих брендів: діти копіюють птахів."]},
+ {id:"d24",d:"24",w:"чт",t:"Святвечір",c:["hol"],
+  n:"Кінець Різдвяного посту. Кутя, 12 страв, колядки.",
+  i:["«12 страв за 60 секунд»: прискорене відео готування.","«Хто що несе на Святвечір» у різних регіонах.","Колядка від команди / клієнтів (свій запис, не чужий трек)."]},
+ {id:"d25",d:"25",w:"пт",t:"Різдво Христове",c:["hol"],
+  n:"Державне свято, але під час воєнного стану цей день робочий.",
+  i:["Розпаковка подарунків (gift haul) — пік припадає на 25–26 грудня.","«Різдво в офісі, бо робочий день»: легкий гумор.","Привітання від команди без банальних листівок: 10 секунд, живі люди."]},
+ {id:"d26",d:"26–30",w:"",t:"Підсумки року й плани на 2027",c:["year"],
+  n:"Тиждень, коли всі дивляться назад і вперед.",
+  i:["«Мій 2026 за 10 секунд»: по фото на місяць.","«Бінго 2027»: заповнюємо цілі разом з підписниками.","Найкращі ролики акаунта за рік: топ-5 з цифрами.","«Що ми робили не так у 2026»: чесно, з висновками."]},
+ {id:"d31",d:"31",w:"чт",t:"Новий рік",c:["hol","year"],
+  n:"Останнє відео року. Олів'є, відлік, бажання.",
+  i:["«Останнє відео 2026»: короткий підсумок + подяка.","Олів'є: «правильний рецепт» — суперечка в коментарях гарантована.","«Пишемо бажання й спалюємо в шампанському»: тренд-ритуал."]}
+];
+const ROLLING = [
+ {id:"r1",d:"Весь",w:"місяць",t:"Новорічна естетика: «казкове», рожеве й DIY-Різдво",c:["trend"],
+  n:"За даними TikTok, ролики з #pinkchristmas виросли на 210%, з #diychristmas — на 80%, з #cozychristmas — на 170%.",
+  i:["Прикрашаємо офіс / точку в рожевому стилі.","Ялинка своїми руками з того, що є в бізнесі (коробки, продукти).","Затишні ролики: «вечір після роботи» з теплим світлом."]},
+ {id:"r2",d:"Весь",w:"місяць",t:"Адвент-календарі, подарунки й пакування",c:["trend"],
+  n:"Популярні огляди «чи вартий адвент-календар своїх грошей», гайди з подарунками й синхронне пакування.",
+  i:["Чесний огляд адвент-календаря: рахуємо вартість кожного віконця.","«Що подарувати, якщо в людини все є» — гайд від бренду.","Пакуємо 100 подарунків за хвилину: прискорене відео."]},
+ {id:"r3",d:"Весь",w:"місяць",t:"Ностальгія «2026 — це новий 2016»",c:["trend","year"],
+  n:"Тренд року: люди повертаються до естетики 2016-го. На кінець року він знову доречний.",
+  i:["«Я у 2016 vs я у 2026»: фото й відео поруч.","Бренд: «наш перший пост 10 років тому vs зараз»."]},
+ {id:"r4",d:"Весь",w:"місяць",t:"Річні підсумки платформ",c:["year","pop"],approx:1,
+  n:"Крім Spotify, у грудні зазвичай виходять «Рік у пошуку» від Google, підсумки YouTube і TikTok, «колір року» Pantone, «слово року» словників. Точних дат ще немає.",
+  i:["«Що українці гуглили у 2026» — реакція на рейтинг.","Перефарбувати щось у «колір року» Pantone 2027."]},
+ {id:"r5",d:"Весь",w:"місяць",t:"Нацвідбір на Євробачення-2027",c:["pop","ua"],
+  n:"Заявок 217, у лонглисті до 18 учасників. Шортлист оголосять до 22 січня, фінал відбору — у лютому.",
+  i:["Розбір лонглисту: «на кого ставимо».","Колега співає пісню учасника — чесна реакція команди."]},
+ {id:"r6",d:"Весь",w:"місяць",t:"Бій Усика — чекаємо новин",c:["sport"],approx:1,
+  n:"Медіа писали про грудневий бій з Вайлдером у Нью-Йорку, але свіжі новини кажуть, що у 2026 Усик, найімовірніше, не битиметься. Стежимо: якщо оголосять — це інфопривід №1.",
+  i:["Якщо бій оголосять: «тренуємося як Усик» — челендж у команді.","Прогнози офісу на бій."]},
+ {id:"r7",d:"Весь",w:"місяць",t:"Серіали Netflix у грудні",c:["film"],approx:1,
+  n:"Фінальний 6-й сезон «Емілі в Парижі», «Продаючи захід сонця» (10 сезон, 4 грудня), новий фільм з Бредом Піттом «Пригоди Кліффа Бута» за сценарієм Тарантіно.",
+  i:["«Емілі в Парижі, але це наш офіс у Києві»: пародія.","Що подивитися на свята: топ-3 від команди."]},
+ {id:"r8",d:"Весь",w:"місяць",t:"Формати, що зараз ростуть у TikTok",c:["trend"],
+  n:"Листопадові лідери: «piggyback flip», ШІ-мем-танці (Baby Doll Dance, «Chipmunks Dance» під прискорене «You Spin Me Round»), фото-меми з ШІ.",
+  i:["Повторити мем-танець командою з поворотом у кінці про продукт.","ШІ-фото-мем з маскотом бренду."]},
+ {id:"r9",d:"Весь",w:"місяць",t:"Threads: мемні флешмоби брендів",c:["trend","ua"],
+  n:"Київстар у Threads зробив жартівливу аватарку (зірочка з сосисок на пюре), і вона переросла в масовий флешмоб. Бренди, що жартують «по-людськи», отримують охоплення.",
+  i:["Переносимо Threads-мем у TikTok: «наш логотип з їжі».","Відповідаємо на смішні коментарі відео-відповідями."]},
+ {id:"r10",d:"Весь",w:"місяць",t:"Українські слова-меми: «йой», «файно», «баняк», «шуруй»",c:["trend","ua"],
+  n:"Діалектні слова знову крутяться в TikTok як меми.",
+  i:["«Перекладаємо офісний сленг на галицький».","Вгадай значення слова: опитування на вулиці."]},
+ {id:"r11",d:"до 24",w:"грудня",t:"Різдвяний піст",c:["hol"],
+  n:"Триває до Святвечора. Частина аудиторії шукає пісні рецепти.",
+  i:["Пісне меню в закладі / 3 пісні страви за 15 хвилин."]},
+ {id:"r12",d:"Весь",w:"місяць",t:"Зима, холод і світло",c:["ua"],care:1,
+  n:"Побутова тема, що хвилює всіх. Корисний тон, без паніки й без жартів над людьми без світла.",
+  i:["Лайфхаки: як зігрітися в квартирі без обігрівача.","«Наш заклад працює під час відключень»: показати генератор і Wi-Fi."]}
+];
+
+const LS="infopryvody-dec-2026";
+let done={};try{done=JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){}
+let active=null;
+
+function save(){try{localStorage.setItem(LS,JSON.stringify(done))}catch(e){}}
+function esc(s){return s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
+function card(x){
+  const tags=x.c.map(c=>`<span class="tag">${CATS[c].n}</span>`).join("")+
+    (x.approx?`<span class="tag approx">Орієнтовно</span>`:"")+(x.care?`<span class="tag care">Делікатно</span>`:"");
+  return `<article class="item${done[x.id]?" done":""}" data-id="${x.id}">
+    <div class="date">${esc(x.d)}<small>${esc(x.w)}</small></div>
+    <div class="body">
+      <div class="top"><h3 class="title">${esc(x.t)}</h3>
+        <label class="check"><input type="checkbox" id="cb-${x.id}" ${done[x.id]?"checked":""}> Беремо</label></div>
+      <div class="tags">${tags}</div>
+      <p class="note">${esc(x.n)}</p>
+      <ul class="ideas">${x.i.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+    </div></article>`;
+}
+function render(){
+  const f=x=>!active||x.c.includes(active);
+  const a=DATED.filter(f),b=ROLLING.filter(f);
+  document.getElementById("dated").innerHTML=a.length?a.map(card).join(""):`<div class="empty">У цій категорії немає подій з датою.</div>`;
+  document.getElementById("rolling").innerHTML=b.length?b.map(card).join(""):`<div class="empty">У цій категорії немає тем на весь місяць.</div>`;
+  const all=[...DATED,...ROLLING],n=all.filter(x=>done[x.id]).length;
+  document.getElementById("progress").textContent=`Беремо: ${n} з ${all.length}`;
+}
+const chips=document.getElementById("chips");
+chips.innerHTML=`<button class="chip" type="button" data-c="" aria-pressed="true">Усе</button>`+
+  Object.entries(CATS).map(([k,v])=>`<button class="chip" type="button" data-c="${k}" aria-pressed="false">${v.n}</button>`).join("");
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
+  active=b.dataset.c||null;chips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));render()});
+document.addEventListener("change",e=>{if(!e.target.matches(".check input"))return;
+  const id=e.target.closest(".item").dataset.id;if(e.target.checked)done[id]=1;else delete done[id];save();render()});
+
+function asText(){
+  const line=x=>`${x.d}${x.w?" "+x.w:""} — ${x.t}${x.approx?" (орієнтовно)":""}${done[x.id]?" ✅ беремо":""}\n${x.i.map(s=>"  • "+s).join("\n")}`;
+  return "ІНФОПРИВОДИ ГРУДНЯ 2026\n\nПО ДАТАХ\n"+DATED.map(line).join("\n\n")+"\n\nУВЕСЬ МІСЯЦЬ\n"+ROLLING.map(line).join("\n\n");
+}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2200)}
+document.getElementById("copy").addEventListener("click",()=>{
+  const txt=asText(),fb=document.getElementById("fallback");
+  const show=()=>{fb.value=txt;fb.hidden=false;fb.focus();fb.select();toast("Виділи текст і скопіюй вручну")};
+  try{navigator.clipboard.writeText(txt).then(()=>toast("Скопійовано. Встав у Telegram чи Notion"),show)}catch(e){show()}
+});
+render();
+</script>
+
+</body>
+</html>
